@@ -41,7 +41,7 @@
                 -E PATH="$PATH" \
                 --working-directory "$(pwd)" \
                 -- bash -c \
-                  'lake env ${lib.getExe leanPackages.comparator} config.json'
+                  "lake comparator $*"
             '';
           });
         };
