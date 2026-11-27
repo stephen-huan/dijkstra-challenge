@@ -1,7 +1,8 @@
 { stdenv
 , leanPackages
-, landrun
-, nanoda
+, bubblewrap
+, gitMinimal
+, which
 }:
 
 stdenv.mkDerivation {
@@ -14,17 +15,12 @@ stdenv.mkDerivation {
 
   doCheck = true;
 
-  nativeCheckInputs = [
-    landrun
-    leanPackages.comparator
-    leanPackages.lean4
-    nanoda
-  ];
+  nativeCheckInputs = [ leanPackages.lean4 bubblewrap gitMinimal which ];
 
   checkPhase = ''
     runHook preCheck
 
-    lake env comparator config.json
+    lake comparator
 
     runHook postCheck
   '';
