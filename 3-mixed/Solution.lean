@@ -61,6 +61,9 @@ theorem n3 {n : Nat} : is_even (2 * n + 3) = false := odd_false ⟨n + 1, rfl⟩
 @[simp]
 theorem div2 (n : Nat) : (2 * n + 2) / 2 = n + 1 := by omega
 
+@[simp]
+theorem opn_eq_1pnp1 {n : Nat} : 1 + n + 1 = 1 + (n + 1) := rfl
+
 theorem g_ab (n a b c d : Nat) : g n a b + g n c d = g n (a + c) (b + d) :=
   match n with
   | 0 => by unfold g; rfl
