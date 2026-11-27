@@ -3,5 +3,9 @@
     "solution_module": "Solution",
     "theorem_names": ["f_eq_g"],
     "permitted_axioms": [],
-    "enable_nanoda": false
+    "external_kernels": {
+        "lean4lean": ["lean4lean", "--import"],
+        "con-leche": ["con-leche"],
+        "con-ron": ["con-ron"]
+    }
 }
