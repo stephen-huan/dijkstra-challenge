@@ -60,7 +60,7 @@ def g (n : Nat) (a : Nat := 1) (b : Nat := 0) :=
 ## Checking
 
 The proofs are checked with
-[comparator](https://github.com/leanprover/comparator)
+[`lake comparator --paranoid`](https://lean-lang.org/doc/reference/latest/ValidatingProofs/#validating-comparator)
 and the entire toolchain is precisely managed with Nix.
 
 Enter the right directory and run
@@ -69,7 +69,7 @@ Enter the right directory and run
 nix run
 ```
 
-to check the proof (which uses `landrun` and `systemd-run`
+to check the proof (which uses `bubblewrap` and `systemd-run`
 for runtime isolation). Alternatively, check the proofs with
 `nix build {even,parity,mixed}`. Building in the Nix sandbox
 provides more reproducibility guarantees but is not designed
