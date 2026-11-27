@@ -17,8 +17,7 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
         inherit (maipkgs.legacyPackages.${system}) leanPackages;
-        inherit (maipkgs.packages.${system}) nanoda;
-        inputs = { inherit leanPackages nanoda; };
+        inputs = { inherit leanPackages; };
       in
       {
         packages.${system} = {
@@ -47,12 +46,8 @@
 
         devShells.${system}.default = pkgs.mkShell {
           packages = [
-            leanPackages.comparator
-            # not necessarily the same as pkgs.lean4!
             leanPackages.lean4
-            leanPackages.lean4export
-            nanoda
-            pkgs.landrun
+            pkgs.bubblewrap
           ];
         };
       }
