@@ -188,6 +188,11 @@ theorem par2 {n : Nat} : parity (2 * n + 2) = Parity.even (n + 1) := par_equal
 @[simp]
 theorem par3 {n : Nat} : parity (2 * n + 3) = Parity.odd (n + 1) := par_equal
 
+theorem dnp2_2np1 {n : Nat} : 2 * n + 2 = 2 * (n + 1) := rfl
+
+@[simp]
+theorem opn_eq_1pnp1 {n : Nat} : 1 + n + 1 = 1 + (n + 1) := rfl
+
 theorem g_fuel (n a b fuel : Nat) (h : n ≤ fuel) : g n a b fuel = g n a b :=
   match n, fuel with
   | n, 0 => by rw [Nat.le_antisymm h (Nat.zero_le ..)]
@@ -275,7 +280,7 @@ theorem g_nb (n b : Nat) : g n 1 b + g (n + 1) = g n 1 (b + 1) :=
     | .(2 * h), .even h, _ => by unfold g; simpa using g_nb h (b + 1)
     | .(2 * h + 1), .odd h, _ => by
       unfold g
-      simpa using g_ab (h + 1) (1 + b) b 1 1
+      simpa [dnp2_2np1] using g_ab (h + 1) (1 + b) b 1 1
 termination_by n
 decreasing_by
   . change h < m + 1
@@ -293,7 +298,7 @@ theorem f_eq_g (n : Nat) : f n = g n :=
     | .(2 * h), .even h, _ => by unfold g; simpa using f_eq_g (h + 1)
     | .(2 * h + 1), .odd h, _ => by
       unfold g
-      simpa [f_eq_g (h + 1), f_eq_g (h + 2)] using g_nb (h + 1) 0
+      simpa [dnp2_2np1, f_eq_g (h + 1), f_eq_g (h + 2)] using g_nb (h + 1) 0
 termination_by n
 decreasing_by
   . change h + 1 < m + 2
