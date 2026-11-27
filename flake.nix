@@ -17,7 +17,9 @@
       let
         pkgs = nixpkgs.legacyPackages.${system};
         inherit (maipkgs.legacyPackages.${system}) leanPackages;
-        inputs = { inherit leanPackages; };
+        # spoof bubblewrap since it doesn't work in the nix sandbox
+        bubblewrap' = pkgs.callPackage ./pkgs/bubblewrap { };
+        inputs = { inherit leanPackages; bubblewrap = bubblewrap'; };
       in
       {
         packages.${system} = {
